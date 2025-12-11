@@ -1,13 +1,12 @@
-// routes/brand.js
 const express = require('express');
 const { check, validationResult } = require('express-validator');
-const Brand = require('../models/Brand'); // Importa el modelo de Marca
+const Brand = require('../models/Brand');
 const { validarJWT } = require('../middlewares/validar-jwt');
 const { validarRolAdmin } = require('../middlewares/validar-rol');
 
 const router = express.Router();
 
-// --- POST: Crear Marca (Solo Admin) ---
+// --- POST: Crear Marca ---
 router.post('/', [
     validarJWT,
     validarRolAdmin, // 🔑 Middleware para restringir a Administrador
@@ -40,7 +39,7 @@ router.post('/', [
     }
 });
 
-// --- GET: Listar Marcas (Solo Admin) ---
+// --- GET: Listar Marcas ---
 router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     try {
         const brands = await Brand.find();
@@ -51,7 +50,7 @@ router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     }
 });
 
-// --- PUT: Actualizar Marca por ID (Solo Admin) ---
+// --- PUT: Actualizar Marca por ID ---
 router.put('/:id', [
     validarJWT,
     validarRolAdmin,
@@ -70,7 +69,6 @@ router.put('/:id', [
             return res.status(404).send('Brand not found');
         }
 
-        // Actualizar campos
         brand.name = req.body.name;
         brand.state = req.body.state;
         brand.updatedAt = new Date();
@@ -84,7 +82,7 @@ router.put('/:id', [
     }
 });
 
-// --- DELETE: Eliminar Marca por ID (Solo Admin) ---
+// --- DELETE: Eliminar Marca por ID ---
 router.delete('/:id', [validarJWT, validarRolAdmin], async (req, res) => {
     try {
         const result = await Brand.findByIdAndDelete(req.params.id);

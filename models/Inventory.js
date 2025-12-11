@@ -1,16 +1,15 @@
-// models/Inventory.js
 const { Schema, model } = require('mongoose');
 
 const InventorySchema = Schema({
     serial: {
         type: String,
         required: true,
-        unique: true // Requerimiento: campo único
+        unique: true
     },
     model: {
         type: String,
         required: true,
-        unique: true // Requerimiento: campo único
+        unique: true
     },
     description: {
         type: String,
@@ -30,27 +29,27 @@ const InventorySchema = Schema({
     },
     photo: {
         type: String
-    }, // URL de la foto (opcional, pero útil)
+    },
 
-    // 🔑 REFERENCIAS A OTROS MODELOS (RELACIONES)
+
     user: {
         type: Schema.Types.ObjectId,
-        ref: 'User', // Referencia al modelo User
+        ref: 'User',
         required: true
     },
     brand: {
         type: Schema.Types.ObjectId,
-        ref: 'Brand', // Referencia al modelo Brand
+        ref: 'Brand',
         required: true
     },
     equipmentState: {
         type: Schema.Types.ObjectId,
-        ref: 'EquipmentState', // Referencia al modelo EquipmentState
+        ref: 'EquipmentState',
         required: true
     },
     equipmentType: {
         type: Schema.Types.ObjectId,
-        ref: 'EquipmentType', // Referencia al modelo EquipmentType
+        ref: 'EquipmentType',
         required: true
     },
 

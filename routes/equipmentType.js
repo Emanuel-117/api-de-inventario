@@ -1,4 +1,3 @@
-// routes/equipmentType.js
 const express = require('express');
 const { check, validationResult } = require('express-validator');
 const EquipmentType = require('../models/EquipmentType');
@@ -7,7 +6,7 @@ const { validarRolAdmin } = require('../middlewares/validar-rol');
 
 const router = express.Router();
 
-// --- POST: Crear Tipo de Equipo (Solo Admin) ---
+// --- POST: Crear Tipo de Equipo ---
 router.post('/', [
     validarJWT,
     validarRolAdmin,
@@ -40,7 +39,7 @@ router.post('/', [
     }
 });
 
-// --- GET: Listar Tipos de Equipo (Solo Admin) ---
+// --- GET: Listar Tipos de Equipo ---
 router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     try {
         const equipmentTypes = await EquipmentType.find();
@@ -51,7 +50,7 @@ router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     }
 });
 
-// --- PUT: Actualizar Tipo de Equipo por ID (Solo Admin) ---
+// --- PUT: Actualizar Tipo de Equipo por ID  ---
 router.put('/:id', [
     validarJWT,
     validarRolAdmin,

@@ -1,4 +1,3 @@
-// routes/user.js
 const express = require('express');
 const { check, validationResult } = require('express-validator');
 const bcrypt = require('bcryptjs');
@@ -8,14 +7,14 @@ const { validarRolAdmin } = require('../middlewares/validar-rol');
 
 const router = express.Router();
 
-// --- POST: Crear Usuario (Solo Admin) ---
+// --- POST: Crear Usuario ---
 router.post('/', [
     validarJWT,
-    validarRolAdmin, // 🔑 Solo Administrador puede crear
+    validarRolAdmin,
     check('name', 'invalid.name').not().isEmpty(),
     check('email', 'invalid.email').isEmail(),
-    check('password', 'invalid.password').not().isEmpty(), // 🚨 Campo Requerido
-    check('role', 'invalid.role').isIn(['Administrador', 'Docente']), // 🚨 Campo Requerido
+    check('password', 'invalid.password').not().isEmpty(),
+    check('role', 'invalid.role').isIn(['Administrador', 'Docente']),
     check('state', 'invalid.state').isIn(['Active', 'Inactive']),
 ], async (req, res) => {
     try {
@@ -37,7 +36,7 @@ router.post('/', [
         user.state = state;
         user.role = role;
 
-        // 🚨 ENCRIPTAR LA CONTRASEÑA
+        //  ENCRIPTAR LA CONTRASEÑA
         const salt = bcrypt.genSaltSync();
         user.password = bcrypt.hashSync(password, salt);
 
@@ -55,7 +54,7 @@ router.post('/', [
     }
 });
 
-// --- GET: Listar Usuarios (Solo Admin) ---
+// --- GET: Listar Usuarios  ---
 router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     try {
         // Excluir el campo 'password'
@@ -67,7 +66,7 @@ router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     }
 });
 
-// --- PUT: Actualizar Usuario por ID (Solo Admin) ---
+// --- PUT: Actualizar Usuario por ID ---
 router.put('/:id', [
     validarJWT,
     validarRolAdmin,
@@ -87,8 +86,6 @@ router.put('/:id', [
             return res.status(404).send('User not found');
         }
 
-        // No permitir cambiar el email de forma simple para evitar conflictos de unique
-        // Si se envía password, encriptarla antes de guardar
         if (req.body.password) {
             const salt = bcrypt.genSaltSync();
             user.password = bcrypt.hashSync(req.body.password, salt);
@@ -100,7 +97,6 @@ router.put('/:id', [
         user.updatedAt = new Date();
 
         user = await user.save();
-        // Omitir la contraseña en la respuesta
         user.password = undefined;
         res.send(user);
 

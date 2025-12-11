@@ -10,10 +10,8 @@ const router = express.Router();
 // --- GET: Listar Inventario (Admin o Docente) ---
 router.get('/', [validarJWT, validarRolAdminDocente], async (req, res) => {
     try {
-        // 🔑 Solo visualizar inventario para Docentes y Admin
-        // .populate() reemplaza los IDs por los objetos completos de las referencias
         const inventory = await Inventory.find()
-            .populate('user', 'name email role') // Trae campos específicos del usuario
+            .populate('user', 'name email role')
             .populate('brand', 'name')
             .populate('equipmentState', 'name')
             .populate('equipmentType', 'name');
@@ -28,14 +26,13 @@ router.get('/', [validarJWT, validarRolAdminDocente], async (req, res) => {
 // --- POST: Crear Inventario (Solo Admin) ---
 router.post('/', [
     validarJWT,
-    validarRolAdmin, // 🔑 Solo Administrador puede crear
+    validarRolAdmin, // Solo Administrador puede crear
     check('serial', 'invalid.serial').not().isEmpty(),
     check('model', 'invalid.model').not().isEmpty(),
     check('description', 'invalid.description').not().isEmpty(),
     check('color', 'invalid.color').not().isEmpty(),
-    check('purchaseDate', 'invalid.purchaseDate').isISO8601().toDate(), // Valida formato de fecha
+    check('purchaseDate', 'invalid.purchaseDate').isISO8601().toDate(),
     check('price', 'invalid.price').isFloat({ gt: 0 }),
-    // Validar que los IDs de referencia sean válidos (ObjectId)
     check('user', 'invalid.user').isMongoId(),
     check('brand', 'invalid.brand').isMongoId(),
     check('equipmentState', 'invalid.equipmentState').isMongoId(),
@@ -76,7 +73,7 @@ router.post('/', [
 router.put('/:id', [
     validarJWT,
     validarRolAdmin,
-    // ... Agregar validaciones opcionales para los campos que se pueden actualizar ...
+
 ], async (req, res) => {
     try {
         const errors = validationResult(req);
@@ -90,7 +87,6 @@ router.put('/:id', [
             return res.status(404).send('Inventory item not found');
         }
 
-        // Actualizar los campos que se envíen en req.body
         Object.assign(inventory, req.body);
         inventory.updatedAt = new Date();
 

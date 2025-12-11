@@ -1,9 +1,8 @@
-// routes/auth.js
 const express = require('express');
 const { check, validationResult } = require('express-validator');
 const bcrypt = require('bcryptjs');
-const User = require('../models/User'); // Importa el modelo de Usuario
-const { generarJWT } = require('../helpers/generarJWT'); // Importa el helper de JWT
+const User = require('../models/User');
+const { generarJWT } = require('../helpers/generarJWT');
 
 const router = express.Router();
 
@@ -43,7 +42,7 @@ router.post('/login', [
             user: {
                 _id: user._id,
                 name: user.name,
-                role: user.role, // Rol incluido en la respuesta
+                role: user.role,
                 email: user.email,
             },
             access_token: token,

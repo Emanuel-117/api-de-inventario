@@ -1,10 +1,9 @@
-// server.js
 const express = require('express');
 const dotenv = require('dotenv');
 const { mongoConnect } = require('./config/database');
 
-dotenv.config(); // Carga las variables del .env
-mongoConnect(); // Conecta a la base de datos
+dotenv.config();
+mongoConnect();
 
 const app = express();
 const port = process.env.PORT || 3000;

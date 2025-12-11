@@ -1,4 +1,3 @@
-// models/User.js
 const { Schema, model } = require('mongoose');
 
 const UserSchema = Schema({
@@ -9,21 +8,21 @@ const UserSchema = Schema({
     email: {
         type: String,
         required: true,
-        unique: true // Asegura que no haya emails duplicados
+        unique: true
     },
-    password: { // Campo para guardar el hash de la contraseña
+    password: {
         type: String,
         required: true
     },
     state: {
         type: String,
         required: true,
-        enum: ['Active', 'Inactive'] // Estados permitidos
+        enum: ['Active', 'Inactive']
     },
     role: {
         type: String,
         required: true,
-        enum: ['Administrador', 'Docente'] // Roles definidos
+        enum: ['Administrador', 'Docente']
     },
     createdAt: {
         type: Date,

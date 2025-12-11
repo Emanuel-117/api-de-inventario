@@ -1,16 +1,15 @@
-// routes/equipmentState.js
 const express = require('express');
 const { check, validationResult } = require('express-validator');
-const EquipmentState = require('../models/EquipmentState'); // Importa el modelo
+const EquipmentState = require('../models/EquipmentState');
 const { validarJWT } = require('../middlewares/validar-jwt');
 const { validarRolAdmin } = require('../middlewares/validar-rol');
 
 const router = express.Router();
 
-// --- POST: Crear Estado de Equipo (Solo Admin) ---
+// --- POST: Crear Estado de Equipo ---
 router.post('/', [
     validarJWT,
-    validarRolAdmin, // 🔑 Middleware para restringir a Administrador
+    validarRolAdmin,
     check('name', 'invalid.name').not().isEmpty(),
     check('state', 'invalid.state').isIn(['Active', 'Inactive']),
 ], async (req, res) => {
@@ -40,7 +39,7 @@ router.post('/', [
     }
 });
 
-// --- GET: Listar Estados de Equipo (Solo Admin) ---
+// --- GET: Listar Estados de Equipo ---
 router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     try {
         const equipmentStates = await EquipmentState.find();
@@ -51,7 +50,7 @@ router.get('/', [validarJWT, validarRolAdmin], async (req, res) => {
     }
 });
 
-// --- PUT: Actualizar Estado de Equipo por ID (Solo Admin) ---
+// --- PUT: Actualizar Estado de Equipo por ID ---
 router.put('/:id', [
     validarJWT,
     validarRolAdmin,
@@ -84,7 +83,7 @@ router.put('/:id', [
     }
 });
 
-// --- DELETE: Eliminar Estado de Equipo por ID (Solo Admin) ---
+// --- DELETE: Eliminar Estado de Equipo por ID    ---
 router.delete('/:id', [validarJWT, validarRolAdmin], async (req, res) => {
     try {
         const result = await EquipmentState.findByIdAndDelete(req.params.id);
